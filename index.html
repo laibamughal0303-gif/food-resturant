@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAIBA — Hearth &amp; Table Restaurant | Laiba Mughal</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            espresso: '#14100E',
+            charcoal: '#1E1815',
+            cream: '#F6F1E7',
+            sand: '#EAE2D3',
+            amberGold: '#C8965A',
+            amberDeep: '#A8763E',
+            muted: '#6E655B',
+            line: '#DDD3C2',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #F6F1E7;
+      color: #14100E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Smooth editorial reveal animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6F1E7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C8965A;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="selection:bg-amberGold selection:text-white">
+
+  <!-- Top Scroll Progress Line -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-[2px] bg-line/40">
+    <div id="progressBar" class="h-full w-0 bg-amberGold transition-all duration-150"></div>
+  </div>
+
+  <!-- =========================================================
+       NAVIGATION BAR
+  ========================================================= -->
+  <header class="sticky top-0 z-40 bg-espresso/95 backdrop-blur-md text-cream border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-10 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex flex-col leading-none">
+        <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-[0.14em] uppercase text-cream">
+          LAIBA
+        </span>
+        <span class="text-[9px] tracking-[0.32em] uppercase text-amberGold mt-0.5">
+          Hearth &amp; Table
+        </span>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-xs tracking-wider uppercase text-cream/80">
+        <a href="#story" class="hover:text-amberGold transition">Our Story</a>
+        <a href="#gallery" class="hover:text-amberGold transition">Dining Room</a>
+        <a href="#menu" class="hover:text-amberGold transition">Menu</a>
+        <a href="#reserve" class="hover:text-amberGold transition">Reserve</a>
+      </nav>
+
+      <!-- Right Actions: Bag + Book a Table -->
+      <div class="flex items-center gap-3">
+        <button onclick="openBag(true)" class="px-3.5 py-2 rounded-full border border-white/20 hover:border-amberGold text-xs font-medium text-cream transition cursor-pointer">
+          Bag <span id="bagBadge" class="text-amberGold font-semibold">(0)</span>
+        </button>
+        <a href="#reserve" class="px-4 sm:px-5 py-2 rounded-full bg-amberGold hover:bg-amberDeep text-espresso text-xs font-semibold tracking-wide transition">
+          Book Table
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION — Warm Restaurant Dining Atmosphere
+  ========================================================= -->
+  <section id="top" class="relative min-h-[88vh] bg-espresso text-cream flex items-end overflow-hidden">
+    <!-- Real Restaurant Dining Photograph -->
+    <img
+      id="heroParallaxImg"
+      src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80"
+      alt="Warm candlelit fine dining restaurant interior with set tables"
+      onerror="this.onerror=null;this.src='https://placehold.co/1600x900/1E1815/F6F1E7?text=LAIBA+Restaurant';"
+      class="absolute inset-0 w-full h-full object-cover opacity-65 transition-transform duration-200 ease-out"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/50 to-transparent"></div>
+
+    <div class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-10 py-14 sm:py-20 grid lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-8 space-y-4 fade-up visible">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-amberGold font-semibold">
+          Seasonal Kitchen • Curated by Laiba Mughal
+        </p>
+        <h1 class="font-serif text-5xl sm:text-7xl font-semibold leading-[0.98] tracking-tight text-cream">
+          Gather around <br />
+          <span class="italic font-normal text-amberGold">honest flavors</span> &amp; warmth.
+        </h1>
+        <p class="text-sm sm:text-base text-cream/80 max-w-xl leading-relaxed">
+          Wood-fired plates, handmade pasta, prime cuts, and quiet evening hospitality crafted with daily market ingredients.
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 flex lg:justify-end gap-3 fade-up visible">
+        <a href="#menu" class="px-6 py-3 rounded-full bg-amberGold hover:bg-amberDeep text-espresso text-xs font-semibold tracking-wider uppercase transition">
+          Explore Menu
+        </a>
+        <a href="#reserve" class="px-6 py-3 rounded-full border border-cream/30 hover:border-amberGold text-cream text-xs font-semibold tracking-wider uppercase transition">
+          Reserve a Table
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       OUR STORY — Philosophy & Craft
+  ========================================================= -->
+  <section id="story" class="py-20 sm:py-28 px-5 sm:px-10 max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 space-y-5 fade-up">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-amberDeep font-semibold block">
+          01 // The Kitchen Philosophy
+        </span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso leading-[1.06]">
+          Unrushed cooking, <br />
+          memorable evenings.
+        </h2>
+        <p class="text-sm text-muted leading-relaxed">
+          Every dish begins with fresh herbs, slow-simmered stocks, and open-hearth heat. Whether you join us for a quiet two-person dinner or a family celebration, every plate is paced to be shared and savored.
+        </p>
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-line">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">Daily</p>
+            <p class="text-[11px] text-muted mt-0.5">Fresh Produce</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">Open Fire</p>
+            <p class="text-[11px] text-muted mt-0.5">Hearth &amp; Grill</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">Warm</p>
+            <p class="text-[11px] text-muted mt-0.5">Table Service</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Real Culinary / Table Moments -->
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5 fade-up">
+        <div class="rounded-2xl overflow-hidden bg-sand border border-line shadow-sm">
+          <div class="aspect-[4/5] overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80"
+              alt="Freshly plated artisanal pasta dish on dining table"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x880/EAE2D3/14100E?text=Artisanal+Pasta';"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="p-4">
+            <p class="font-serif text-lg font-semibold text-espresso">Hand-Rolled Pasta</p>
+            <p class="text-xs text-muted">Silky sauces tossed to order before service.</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden bg-sand border border-line shadow-sm sm:mt-8">
+          <div class="aspect-[4/5] overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
+              alt="Seared steak and roasted sides plated with herbs"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x880/EAE2D3/14100E?text=Hearth+Grill';"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="p-4">
+            <p class="font-serif text-lg font-semibold text-espresso">Hearth-Seared Mains</p>
+            <p class="text-xs text-muted">Char-kissed cuts finished with compound butter.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DINING ROOM & TABLE GALLERY
+  ========================================================= -->
+  <section id="gallery" class="py-16 sm:py-24 px-5 sm:px-10 bg-sand/70 border-y border-line">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 fade-up">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.26em] text-amberDeep font-semibold block mb-1">
+            02 // Inside The Dining Room
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso">
+            Set For Your Evening
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-muted max-w-sm">
+          Soft lighting, natural wood, crisp linens, and dishes brought straight from the pass.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl overflow-hidden bg-white border border-line shadow-2xs fade-up">
+          <div class="aspect-[16/11] overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80"
+              alt="Chef plating fine dining dish in restaurant"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x600/EAE2D3/14100E?text=Plated+Course';"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif text-xl font-semibold text-espresso">Chef’s Evening Plates</h3>
+            <p class="text-xs text-muted mt-1">Balanced textures, seasonal garnishes, and rich reductions.</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden bg-white border border-line shadow-2xs fade-up">
+          <div class="aspect-[16/11] overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=80"
+              alt="Restaurant dining tables and warm interior ambiance"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x600/EAE2D3/14100E?text=Dining+Tables';"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif text-xl font-semibold text-espresso">Intimate Table Settings</h3>
+            <p class="text-xs text-muted mt-1">Thoughtfully spaced tables designed for easy conversation.</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden bg-white border border-line shadow-2xs fade-up">
+          <div class="aspect-[16/11] overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=80"
+              alt="Artisanal dessert served at the table"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x600/EAE2D3/14100E?text=Sweet+Finish';"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif text-xl font-semibold text-espresso">Sweet Table Finales</h3>
+            <p class="text-xs text-muted mt-1">House-made desserts and warm roasted beverages to close.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERACTIVE MENU SECTION
+  ========================================================= -->
+  <section id="menu" class="py-20 sm:py-28 px-5 sm:px-10 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-line fade-up">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.26em] text-amberDeep font-semibold block mb-1">
+          03 // Seasonal Menu
+        </span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso">
+          Served Fresh Today
+        </h2>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-2 text-xs font-medium">
+        <button onclick="filterDishes('all', this)" class="menu-tab px-4 py-2 rounded-full bg-espresso text-cream cursor-pointer">
+          All Courses
+        </button>
+        <button onclick="filterDishes('mains', this)" class="menu-tab px-4 py-2 rounded-full border border-line bg-white/80 text-muted hover:text-espresso transition cursor-pointer">
+          Mains &amp; Pasta
+        </button>
+        <button onclick="filterDishes('small-plates', this)" class="menu-tab px-4 py-2 rounded-full border border-line bg-white/80 text-muted hover:text-espresso transition cursor-pointer">
+          Small Plates
+        </button>
+        <button onclick="filterDishes('desserts', this)" class="menu-tab px-4 py-2 rounded-full border border-line bg-white/80 text-muted hover:text-espresso transition cursor-pointer">
+          Desserts
+        </button>
+      </div>
+    </div>
+
+    <div id="dishGrid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Populated via JS -->
+    </div>
+  </section>
+
+  <!-- =========================================================
+       RESERVATION SECTION
+  ========================================================= -->
+  <section id="reserve" class="py-20 sm:py-28 px-5 sm:px-10 bg-espresso text-cream">
+    <div class="max-w-5xl mx-auto grid lg:grid-cols-12 gap-10 items-center fade-up">
+      <div class="lg:col-span-6 space-y-4">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-amberGold font-semibold block">
+          04 // Table Reservations
+        </span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold leading-tight text-cream">
+          Reserve Your Table <br />
+          For Tonight.
+        </h2>
+        <p class="text-sm text-cream/75 leading-relaxed">
+          Join us for lunch or candlelit dinner. Walk-ins are always welcome at the bar, or hold a table below for your group.
+        </p>
+        <div class="pt-3 space-y-1.5 text-xs text-cream/70">
+          <p><strong class="text-amberGold">Hours:</strong> Tue – Sun • 12:30 PM – 11:00 PM</p>
+          <p><strong class="text-amberGold">Curated By:</strong> Laiba Mughal</p>
+        </div>
+      </div>
+
+      <form id="reservationForm" onsubmit="handleReservation(event)" class="lg:col-span-6 bg-charcoal border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-cream/70 mb-1.5">Guest Name</label>
+            <input type="text" required placeholder="Your full name" class="w-full px-4 py-2.5 rounded-xl bg-espresso border border-white/15 text-xs text-cream placeholder:text-cream/40 focus:outline-none focus:border-amberGold" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-cream/70 mb-1.5">Guests</label>
+            <select class="w-full px-4 py-2.5 rounded-xl bg-espresso border border-white/15 text-xs text-cream focus:outline-none focus:border-amberGold">
+              <option>2 Guests</option>
+              <option>4 Guests</option>
+              <option>6 Guests</option>
+              <option>8+ Guests</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-cream/70 mb-1.5">Date</label>
+            <input type="date" required class="w-full px-4 py-2.5 rounded-xl bg-espresso border border-white/15 text-xs text-cream focus:outline-none focus:border-amberGold" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-cream/70 mb-1.5">Preferred Time</label>
+            <select class="w-full px-4 py-2.5 rounded-xl bg-espresso border border-white/15 text-xs text-cream focus:outline-none focus:border-amberGold">
+              <option>7:00 PM</option>
+              <option>8:00 PM</option>
+              <option>9:00 PM</option>
+              <option>9:30 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-cream/70 mb-1.5">Special Requests</label>
+          <input type="text" placeholder="Corner table, birthday note, or dietary preference..." class="w-full px-4 py-2.5 rounded-xl bg-espresso border border-white/15 text-xs text-cream placeholder:text-cream/40 focus:outline-none focus:border-amberGold" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-full bg-amberGold hover:bg-amberDeep text-espresso text-xs font-bold tracking-wider uppercase transition cursor-pointer">
+          Confirm Table Request
+        </button>
+
+        <p id="reserveConfirm" class="hidden text-xs text-amberGold text-center pt-1 font-medium">
+          Your table request has been noted. We look forward to hosting you!
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="bg-espresso text-cream/70 border-t border-white/10 py-8 px-5 sm:px-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif text-lg font-semibold tracking-wider text-cream">LAIBA</span>
+        <span>•</span>
+        <span>Hearth &amp; Table Dining</span>
+      </div>
+      <div>
+        Designed &amp; Curated by <strong class="text-cream font-semibold">Laiba Mughal</strong>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       ORDER BAG DRAWER
+  ========================================================= -->
+  <div id="bagDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="openBag(false)" class="absolute inset-0 bg-espresso/60 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-cream text-espresso border-l border-line flex flex-col justify-between p-6 shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between border-b border-line pb-4">
+          <h3 class="font-serif text-2xl font-semibold">Your Table Order</h3>
+          <button onclick="openBag(false)" class="text-xs font-medium text-muted hover:text-espresso cursor-pointer">Close</button>
+        </div>
+
+        <div id="bagItems" class="mt-5 space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+          <p class="text-xs text-muted text-center py-12">No dishes added yet.</p>
+        </div>
+      </div>
+
+      <div class="border-t border-line pt-4 space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-muted font-medium">Total</span>
+          <span id="bagTotal" class="text-sm font-bold text-espresso">$0.00</span>
+        </div>
+        <button onclick="checkoutOrder()" class="w-full py-3 rounded-full bg-espresso hover:bg-amberDeep text-cream text-xs font-semibold tracking-wider uppercase transition cursor-pointer">
+          Send Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-6 right-6 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-espresso text-cream border border-amberGold/40 px-4 py-2.5 rounded-full text-xs font-medium shadow-xl">
+      <span id="toastText">Updated</span>
+    </div>
+  </div>
+
+  <script>
+    const dishes = [
+      {
+        id: 'truffle-tagliatelle',
+        name: 'Butter & Herb Tagliatelle',
+        category: 'mains',
+        price: 22,
+        desc: 'Fresh ribbon pasta tossed in cultured butter, aged parmesan, and cracked black pepper.',
+        img: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'hearth-ribeye',
+        name: 'Hearth-Seared Ribeye',
+        category: 'mains',
+        price: 34,
+        desc: 'Charcoal-seared prime cut rested with roasted garlic, rosemary, and sea salt.',
+        img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'margherita-hearth',
+        name: 'Wood-Fired Margherita',
+        category: 'mains',
+        price: 18,
+        desc: 'Crushed vine tomatoes, fresh mozzarella, sweet basil leaves, and olive oil.',
+        img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'burrata-plate',
+        name: 'Heirloom Tomato & Burrata',
+        category: 'small-plates',
+        price: 15,
+        desc: 'Creamy burrata served with ripe tomatoes, toasted sourdough, and basil oil.',
+        img: 'https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'crispy-calamari',
+        name: 'Golden Coastal Calamari',
+        category: 'small-plates',
+        price: 16,
+        desc: 'Lightly crisped rings with charred lemon wedges and roasted garlic dip.',
+        img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'tiramisu-velvet',
+        name: 'Classic Espresso Tiramisu',
+        category: 'desserts',
+        price: 12,
+        desc: 'Espresso-soaked savoiardi layered with whipped mascarpone and cocoa dust.',
+        img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    let bag = [];
+
+    function renderDishes(filter = 'all') {
+      const grid = document.getElementById('dishGrid');
+      const items = filter === 'all' ? dishes : dishes.filter(d => d.category === filter);
+
+      grid.innerHTML = items.map(dish => `
+        <article class="fade-up bg-white border border-line rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xs">
+          <div>
+            <div class="aspect-[4/3] overflow-hidden bg-sand">
+              <img
+                src="${dish.img}"
+                alt="${dish.name}"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/EAE2D3/14100E?text=Dish';"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <div class="p-5">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-serif text-xl font-semibold text-espresso">${dish.name}</h3>
+                <span class="text-sm font-bold text-amberDeep">$${dish.price}</span>
+              </div>
+              <p class="text-xs text-muted mt-1.5 leading-relaxed">${dish.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button onclick="addDish('${dish.id}')" class="w-full py-2.5 rounded-full border border-espresso text-espresso hover:bg-espresso hover:text-cream text-xs font-semibold transition cursor-pointer">
+              + Add Dish
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      observeElements();
+    }
+
+    function filterDishes(category, btn) {
+      document.querySelectorAll('.menu-tab').forEach(b => {
+        b.classList.remove('bg-espresso', 'text-cream');
+        b.classList.add('border', 'border-line', 'bg-white/80', 'text-muted');
+      });
+      btn.classList.add('bg-espresso', 'text-cream');
+      btn.classList.remove('border', 'border-line', 'bg-white/80', 'text-muted');
+      renderDishes(category);
+    }
+
+    function addDish(id) {
+      const dish = dishes.find(d => d.id === id);
+      if (!dish) return;
+      const existing = bag.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ ...dish, qty: 1 });
+      }
+      updateBagUI();
+      showBanner(`${dish.name} added to order`);
+    }
+
+    function removeDish(id) {
+      bag = bag.filter(item => item.id !== id);
+      updateBagUI();
+    }
+
+    function updateBagUI() {
+      const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('bagBadge').textContent = `(${totalQty})`;
+      document.getElementById('bagTotal').textContent = `$${totalPrice}.00`;
+
+      const container = document.getElementById('bagItems');
+      if (bag.length === 0) {
+        container.innerHTML = `<p class="text-xs text-muted text-center py-12">No dishes added yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = bag.map(item => `
+        <div class="flex items-center gap-3 pb-3 border-b border-line">
+          <img
+            src="${item.img}"
+            alt="${item.name}"
+            onerror="this.onerror=null;this.src='https://placehold.co/200x200/EAE2D3/14100E?text=Dish';"
+            class="w-14 h-14 rounded-xl object-cover bg-sand"
+          />
+          <div class="flex-1">
+            <h4 class="font-serif text-base font-semibold text-espresso">${item.name}</h4>
+            <p class="text-[11px] text-muted">Qty: ${item.qty} • $${item.price * item.qty}</p>
+          </div>
+          <button onclick="removeDish('${item.id}')" class="text-[11px] text-muted hover:text-espresso underline cursor-pointer">
+            Remove
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function openBag(show) {
+      document.getElementById('bagDrawer').classList.toggle('hidden', !show);
+    }
+
+    function checkoutOrder() {
+      if (bag.length === 0) {
+        showBanner('Please add a dish first');
+        return;
+      }
+      bag = [];
+      updateBagUI();
+      openBag(false);
+      showBanner('Order sent to the kitchen!');
+    }
+
+    function handleReservation(e) {
+      e.preventDefault();
+      document.getElementById('reserveConfirm').classList.remove('hidden');
+      e.target.reset();
+      showBanner('Table request received');
+    }
+
+    let bannerTimer;
+    function showBanner(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      banner.classList.remove('translate-y-16', 'opacity-0');
+      banner.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(() => {
+        banner.classList.remove('translate-y-0', 'opacity-100');
+        banner.classList.add('translate-y-16', 'opacity-0');
+      }, 2500);
+    }
+
+    // Scroll progress bar & subtle hero parallax
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
+
+      const bar = document.getElementById('progressBar');
+      if (bar) bar.style.width = `${percent}%`;
+
+      const heroImg = document.getElementById('heroParallaxImg');
+      if (heroImg && y < window.innerHeight * 1.2) {
+        heroImg.style.transform = `translate3d(0, ${y * 0.14}px, 0) scale(1.04)`;
+      }
+    }, { passive: true });
+
+    // Smooth fade-up reveals
+    let io;
+    function observeElements() {
+      if (!io) {
+        io = new IntersectionObserver((entries) => {
+          entries.forEach((entry, idx) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                entry.target.classList.add('visible');
+              }, Math.min(idx * 80, 240));
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+      }
+      document.querySelectorAll('.fade-up:not(.visible)').forEach(el => io.observe(el));
+    }
+
+    renderDishes('all');
+    observeElements();
+  </script>
+</body>
+</html>
